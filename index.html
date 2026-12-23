@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MMFF 2026 | 8 Interactive Playlist Dashboard</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{margin:0;background:#0f0f1a;color:#fff}
+header{background:linear-gradient(90deg,#e11d48,#f59e0b);padding:18px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;opacity:.9;font-size:13px}
+.nav{display:flex;overflow-x:auto;gap:8px;padding:12px;background:#1a1a2e;position:sticky;top:78px;z-index:9}
+.nav button{white-space:nowrap;border:0;padding:10px 14px;border-radius:20px;background:#2a2a45;color:#fff;font-weight:bold;cursor:pointer}
+.nav button.active{background:#e11d48}
+.wrap{padding:14px;max-width:900px;margin:auto;padding-bottom:80px}
+.card{background:#1e1e32;border-radius:18px;padding:16px;margin-bottom:16px;border:1px solid #333}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.g{ background:#22c55e;color:#000 } .pg{ background:#f59e0b;color:#000 } .r13{ background:#ef4444 }
+h2{margin:10px 0 4px}
+.meta{font-size:13px;opacity:.8}
+.summary{background:#2a2a45;padding:12px;border-radius:12px;margin:12px 0;line-height:1.6;font-size:14px}
+.moral{background:#fef3c7;color:#111;padding:12px;border-radius:12px;font-size:14px;line-height:1.6}
+.moral b{color:#b45309}
+.playlist{margin-top:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button.play{flex:1;min-width:140px;padding:12px;border-radius:12px;border:0;cursor:pointer;font-weight:bold;font-size:13px}
+.voice{background:#7c3aed;color:#fff}
+.sfx{background:#0891b2;color:#fff}
+.music{background:#e11d48;color:#fff}
+.stop{background:#333;color:#fff}
+.track{ background:#11112a;border:1px solid #333;padding:10px;border-radius:10px;margin-top:8px;font-size:13px;line-height:1.5}
+.track b{color:#fbbf24}
+footer{text-align:center;opacity:.6;font-size:12px;padding:20px}
+.marquee{ background:#000;padding:8px;text-align:center;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎬 MMFF 2026 - INTERACTIVE PLAYLIST DASHBOARD</h1>
+<p>Dec 25, 2026 - Jan 7, 2027 | Nationwide Cinemas | Ticket Cap ₱299 | Gabi ng Parangal Dec 27</p>
+</header>
+<div class="marquee">👆 Pindutin mo yung movie sa baba → pindutin VOICE / SFX / MUSIC → tutunog talaga sa phone mo!</div>
+<div class="nav" id="nav"></div>
+<div class="wrap" id="wrap"></div>
+<footer>MMFF 52nd Edition • Made for Ian • Tap PLAY, feel the cinema!</footer>
+
+<script>
+const films=[
+{
+id:1,title:"THE GREATEST SHOWDOWN",rating:"PG",genre:"Comedy",cast:"Vice Ganda, Vic Sotto • Dir. Jun Robles Lana",
+summary:"Isang malaking paghaharap ng dalawang pamilya na parehong ayaw magpatalo sa talento, negosyo, at pride. Sa gitna ng kaguluhan, magkakaalaman kung sino ang tunay na bida sa entablado ng buhay.",
+moral:"MORAL LESSON: Ang tunay na panalo ay hindi yung pinakamalakas tumawa o pinakamaingay, kundi yung marunong magpatawad at magkaisa. Ang pamilya, kahit magkaiba ng ugali, mas malakas pag magkasama.",
+voice:"Hoy kapitbahay! Akin tong bahay! Tara na, mag showdown na tayo! Walang atrasan, puro tawanan!",
+sfx:"fiesta",music:"1. Fiesta Brass Band - pampagising<br>2. Vice Ganda Comedy Tune - pang-asar<br>3. 90s OPM Novelty Song - pang-sayawan sa ending<br>🔍 Search sa Spotify: Fiesta OPM Party Playlist"
+},
+{
+id:2,title:"2ND MIRACLE IN CELL NO. 7",rating:"PG",genre:"Family Drama",cast:"Aga Muhlach, Jodi Sta. Maria, Xia Vigor • Dir. Nuel Naval • Viva Films",
+summary:"Ang kwento ng isang ama na nakulong ng hindi makatarungan at ng anak niyang lumalaban para patunayan na inosente siya. Ikalawang milagro - hindi lang paglaya, kundi paghilom ng pamilya.",
+moral:"MORAL LESSON: Ang pag-ibig ng magulang ay walang hangganan. Kahit pader ng kulungan, hindi kayang pigilan ang katotohanan at pagmamahal. Huwag husgahan agad ang tao base sa akusasyon.",
+voice:"Papa... uwi na tayo. Miss na miss na kita. Hindi ako titigil hanggat hindi ka nakakalaya.",
+sfx:"rain",music:"1. Piano Malungkot - pang-flashback<br>2. OPM Ballad - Ikaw ang liwanag ko vibes<br>3. Children's Choir - pang-ending, pang-hagulgol<br>🔍 Search: OPM Hugot Ballad Playlist"
+},
+{
+id:3,title:"AMIR",rating:"PG",genre:"Fantasy Drama",cast:"Dennis Trillo, Argus Aspiras, Will Ashley, Glaiza de Castro • Dir. Zig Dulay • GMA Pictures",
+summary:"Sa gitna ng digmaan at pagkawasak sa Marawi, isang batang si Amir ang may taglay na mahiwagang kapangyarihan. Siya ang pag-asa ng kanyang pamilya at ng kanyang bayan.",
+moral:"MORAL LESSON: Kahit dumilim ang mundo, may liwanag pa rin sa puso ng bata. Ang tapang ay hindi kawalan ng takot, kundi paglaban kahit natatakot. Ang kapayapaan ay nagsisimula sa pamilya.",
+voice:"Anak, kahit dumilim, may liwanag pa. Ikaw ang pag-asa namin, Amir. Lumaban ka.",
+sfx:"dragon",music:"1. Kulintang + Epic Orchestra - pang-Marawi<br>2. Fantasy Adventure Theme - pang-lakbay<br>3. Ethnic Lullaby - pang-tulog ni Amir<br>🔍 Search: Epic Filipino Fantasy OST"
+},
+{
+id:4,title:"HAUNTED CARNIVAL",rating:"R-13",genre:"Horror / Thriller",cast:"Julia Barretto, James Reid, Maricel Soriano, John Arcilla, Fyang Smith",
+summary:"Isang grupo ng kabataan ang napadpad sa isang lumang perya na matagal nang sarado. Akala nila masaya, pero bawat ride ay may nakatagong sikreto at multo na ayaw silang pauwiin.",
+moral:"MORAL LESSON: Huwag basta pumasok sa lugar na hindi mo kilala dahil lang sa kuryosidad. Ang nakaraan ay may multo - at kung hindi mo haharapin ng totoo, babalik at babalik ito. Makinig sa babala ng matatanda.",
+voice:"Sumakay ka na... libre lang. Huwag kang lilingon. Nandito na kami sa likod mo.",
+sfx:"carnival",music:"1. Distorted Perya Music - nakakakilabot<br>2. Bass Drop Pang-Jumpscare<br>3. 10 Seconds Silence - tapos SIGAW<br>🔍 Search: Horror Carnival Playlist"
+},
+{
+id:5,title:"LOS SALVAJES BRAVOS",rating:"PG",genre:"Historical Drama",cast:"Romnick Sarmenta, Ruru Madrid • Dir. Paolo Dy • JesCom Films",
+summary:"Noong 1887 sa Madrid, dinala ang mga Igorot para i-exhibit na parang hayop sa Exposicion. Sa gitna ng pang-aalipusta, ipinaglaban nila ang kanilang dangal at pagkatao.",
+moral:"MORAL LESSON: Hindi kami hayop, tao kami. Ang tunay na kabangisan ay hindi sa itsura, kundi sa tapang na ipaglaban ang dangal. Ang kasaysayan ay dapat alalahanin para hindi na maulit ang pang-aapi.",
+voice:"Hindi kami hayop. Tao kami. May pangalan kami, may pamilya kami, may dangal kami.",
+sfx:"horse",music:"1. Spanish Guitar + Gong - clash ng kultura<br>2. Indigenous Chant - pang-laban<br>3. Orchestral Mabagal - pang-iyak ng bayan<br>🔍 Search: Indigenous Filipino Music"
+},
+{
+id:6,title:"LITTLE HOPE",rating:"G",genre:"Comedy-Drama / Family",cast:"Yassi Pressman, Pepe Herrera • Dir. Benedict Mique",
+summary:"Isang masayahin at makulit na bata na may sakit ang nagtuturo sa lahat ng tao sa paligid niya na kahit mahirap, kaya pa ring tumawa at mangarap. Siya ang munting pag-asa ng buong barangay.",
+moral:"MORAL LESSON: Ang pag-asa ay hindi nawawala kahit may sakit o hirap. Minsan, ang pinakamaliliit na tao ang may pinakamalaking puso. Ngumiti, kahit mahirap - kasi nakakahawa ang pag-asa.",
+voice:"Kuya, magiging okay din tayo, diba? Promise mo, ngiti lang tayo araw-araw!",
+sfx:"kids",music:"1. Ukulele Masaya - pang-umaga<br>2. OPM Hopeful Song - Laban lang<br>3. Acoustic Pang-Hug<br>🔍 Search: Happy OPM Kids Playlist"
+},
+{
+id:7,title:"SEEDS OF PEACE: THE LIFE OF FR. RHOEL GALLARDO",rating:"PG",genre:"Documentary / Biopic",cast:"Zaijian Jaranilla • Fr. Rhoel Gallardo Story",
+summary:"Ang buhay ni Fr. Rhoel Gallardo, isang paring Claretian na nag-alay ng buhay para sa kapayapaan sa Basilan. Kahit sa gitna ng gulo, pinili niyang magtanim ng pag-asa at pagmamahal.",
+moral:"MORAL LESSON: Ang kapayapaan ay hindi lang kawalan ng gulo, kundi aktibong pagtatanim ng kabutihan. Ang tunay na bayani ay yung nagbibigay ng buhay para sa iba, kahit walang kapalit.",
+voice:"Panginoon, bigyan mo kami ng kapayapaan. Kahit mahirap, magtatanim pa rin kami ng pag-asa.",
+sfx:"bell",music:"1. Church Choir - pang-simbahan<br>2. Piano + Violin Solemn<br>3. Peace Song - Christian + Muslim Harmony<br>🔍 Search: Peaceful Worship Playlist"
+},
+{
+id:8,title:"A PERFECT MARRIAGE",rating:"PG",genre:"Family Drama",cast:"Kim Chiu, Paulo Avelino • Dir. Dan Villegas • Quantum + WASD Films",
+summary:"Isang mag-asawa na akala nila perpekto na ang buhay nila, hanggang sa dumating ang isang batang magpapabago sa lahat. Masisira ba ang kasal nila, o mas titibay dahil sa katotohanan?",
+moral:"MORAL LESSON: Walang perfect marriage, may perfect na pag-unawa lang. Ang kasal ay hindi lang kilig, kundi pagpapatawad, pagtanggap, at paglaban ng magkasama kahit may sikreto at sakit.",
+voice:"Joel, may anak ka? Sabihin mo ang totoo. Kaya pa ba nating ayusin to?",
+sfx:"baby",music:"1. Hugot OPM - pang-away<br>2. Piano Pang-Selos<br>3. Love Song Pang-Balikan<br>🔍 Search: Hugot OPM Playlist"
+}
+];
+
+let current=0;
+const nav=document.getElementById('nav');
+const wrap=document.getElementById('wrap');
+films.forEach((f,i)=>{
+  let b=document.createElement('button');
+  b.textContent=(i+1)+". "+f.title;
+  b.onclick=()=>show(i);
+  nav.appendChild(b);
+});
+
+function show(i){
+  current=i; document.querySelectorAll('.nav button').forEach((b,idx)=>b.classList.toggle('active',idx===i));
+  let f=films[i];
+  let badgeClass=f.rating==='G'?'g':f.rating==='R-13'?'r13':'pg';
+  wrap.innerHTML=`
+  <div class="card">
+    <span class="badge ${badgeClass}">${f.rating}</span> <span class="badge" style="background:#333">${f.genre}</span>
+    <h2>${i+1}. ${f.title}</h2>
+    <div class="meta">${f.cast}</div>
+    <div class="summary"><b>📖 SUMMARY:</b><br>${f.summary}</div>
+    <div class="moral">💡 <b>MORAL LESSON:</b><br>${f.moral}</div>
+    <div class="playlist">
+      <h3>🎧 INTERACTIVE PLAYLIST - Pindutin mo!</h3>
+      <div class="row">
+        <button class="play voice" onclick="playVoice('${f.voice.replace(/'/g,"")}')">🎤 PLAY VOICE</button>
+        <button class="play sfx" onclick="playSFX('${f.sfx}')">🔊 PLAY SOUND EFFECT</button>
+        <button class="play stop" onclick="stopAll()">⏹ STOP</button>
+      </div>
+      <div class="track">🎵 <b>MUSIC PLAYLIST:</b><br>${f.music}</div>
+      <div class="track">💡 <b>PAANO GAMITIN:</b> 1) Pindutin VOICE para marinig yung linya • 2) Pindutin SFX para sa tunog • 3) Search mo yung MUSIC sa Spotify/YouTube habang papunta ka sa sinehan!</div>
+    </div>
+  </div>
+  <div class="card"><b>🎬 MARATHON ORDER SUGGESTION:</b><br>1. Little Hope (G) → 2. Greatest Showdown → 3. Amir → 4. Los Salvajes Bravos → 5. A Perfect Marriage → 6. 2nd Miracle in Cell No. 7 → 7. Seeds of Peace → 8. Haunted Carnival (panghuli, pang-gising!)</div>
+  `;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+show(0);
+
+let audioCtx=null;
+function stopAll(){ speechSynthesis.cancel(); if(audioCtx) audioCtx.close(); audioCtx=null; }
+function playVoice(text){ stopAll(); let u=new SpeechSynthesisUtterance(text); u.lang='fil-PH'; u.rate=0.95; u.pitch=0.9; speechSynthesis.speak(u); }
+function playSFX(type){
+  stopAll(); audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  let t=audioCtx.currentTime;
+  function beep(freq,dur,when,gain=0.2){ let o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination); o.frequency.value=freq; g.gain.setValueAtTime(gain,t+when); g.gain.exponentialRampToValueAtTime(0.01,t+when+dur); o.start(t+when); o.stop(t+when+dur); }
+  function noise(dur,when){ let len=audioCtx.sampleRate*dur, buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate), d=buf.getChannelData(0); for(let i=0;i<len;i++) d[i]=Math.random()*2-1; let src=audioCtx.createBufferSource(); src.buffer=buf; let g=audioCtx.createGain(); g.gain.value=0.15; src.connect(g); g.connect(audioCtx.destination); src.start(t+when); }
+  if(type==='fiesta'){ for(let i=0;i<6;i++){ beep(523,0.15,i*0.2); beep(784,0.15,i*0.2+0.1);} noise(0.5,0); }
+  if(type==='rain'){ noise(2,0); beep(200,1,0,0.05); }
+  if(type==='dragon'){ beep(80,1.5,0,0.3); beep(60,1.5,0.3,0.3); noise(1,0); }
+  if(type==='carnival'){ for(let i=0;i<8;i++) beep(400+Math.random()*600,0.2,i*0.25,0.15); beep(100,0.8,2,0.3); }
+  if(type==='horse'){ for(let i=0;i<6;i++) beep(150,0.1,i*0.3,0.2); }
+  if(type==='kids'){ for(let i=0;i<5;i++) beep(800+i*100,0.2,i*0.2); }
+  if(type==='bell'){ beep(880,1.5,0,0.3); beep(660,1.5,0.5,0.2); }
+  if(type==='baby'){ beep(900,0.3,0,0.2); beep(900,0.3,0.5,0.2); beep(500,0.5,1,0.1); }
+}
+</script>
+</body>
+</html>
